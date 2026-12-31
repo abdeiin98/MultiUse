@@ -5,7 +5,7 @@
 (() => {
   const droid = window.TDFlick, heard = [], early = [];
   for (const k of ['RTCPeerConnection', 'webkitRTCPeerConnection', 'WebTransport', 'WebSocket', 'EventSource']) try { Object.defineProperty(window, k, { value: undefined }); } catch (_) { /* the page's own */ }
-  window.TwinDesk = {
+  window.MultiUse = {
     onMessage: (f) => { heard.push(f); for (const m of early.splice(0)) f(m); },
     close: () => { if (droid) droid.close(); else window.webkit.messageHandlers.TDFlick.postMessage('close'); },
   };

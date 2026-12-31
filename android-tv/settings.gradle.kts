@@ -1,4 +1,4 @@
-// TwinDesk TV for Android TV / Google TV. Its own project beside ../android (the phone app), whose
+// MultiUse TV for Android TV / Google TV. Its own project beside ../android (the phone app), whose
 // wire protocol (Proto.kt) and screen and sound pages (viewer.*, audio.*) it builds from as they are.
 // Builds from the command line: ./gradlew assembleRelease
 pluginManagement {
@@ -15,5 +15,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "TwinDeskTV"
+rootProject.name = "MultiUseTV"
 include(":app")

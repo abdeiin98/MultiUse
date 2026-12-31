@@ -24,7 +24,7 @@
   Object.defineProperty(window, '__td', { value: td });
   const ask = (op, a) => new Promise((ok, no) => { const i = ++n; waits.set(i, [ok, no]); post(i, String(op), JSON.stringify(a === undefined || a === null ? {} : a)); });
   const own = (op) => { if (String(op).startsWith('@')) throw new Error(`no ${op}`); return op; };
-  window.TwinDesk = {
+  window.MultiUse = {
     call: async (op, a) => ask(own(op), a),
     onState: (f) => { states.push(f); if (had) f(last); },
     look: { dark: !!look.dark, accent: look.accent || '#0a84ff' },

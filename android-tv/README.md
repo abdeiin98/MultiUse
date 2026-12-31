@@ -1,4 +1,4 @@
-# TwinDesk TV
+# MultiUse TV
 
 The app for Android TV and Google TV (Android 7.0 and later). To the computers it is a phone that
 says `caps: ['tv']` (docs/capabilities.md), with the screen, camera, sound, files, and the computer's
@@ -18,9 +18,9 @@ those in `../android` only.
 | `Link.kt` | pairing (the TV shows the code), hello as a phone, pings, quiet links |
 | `Discovery.kt` | beacons with `tv: 1`, the computers nearby |
 | `Web.kt` | the WebView pages and the screen and sound |
-| `Files.kt` | files both ways (Downloads › TwinDesk; Android 7 to 9 write the folder directly) |
+| `Files.kt` | files both ways (Downloads › MultiUse; Android 7 to 9 write the folder directly) |
 | `InputService.kt` | the computer's cursor and keyboard (Accessibility) |
 | `MainActivity.kt`, `ViewerActivity.kt` | the screens, for the remote's D-pad |
 | `TvService.kt` | keeps the session while connected, and only then |
 | `Phones.kt` | a phone's trackpad: the TV hosts it with the phone's own `PeerServer.kt` (copied in like `Proto.kt`), pairing by code, `tv.*` messages |
-| `../com/twindesk/android/ShareKey.kt` | the TV's TLS key for that host, in Android's keystore |
+| `../com/multiuse/android/ShareKey.kt` | the TV's TLS key for that host, in Android's keystore |

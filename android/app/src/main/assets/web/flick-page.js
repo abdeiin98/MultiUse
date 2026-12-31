@@ -1,5 +1,5 @@
 // TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
-// TwinDesk's own Flick animation (flick.html): what two iPhones held together do. Held at the edge, a soft white light swells
+// MultiUse's own Flick animation (flick.html): what two iPhones held together do. Held at the edge, a soft white light swells
 // out of it around the file, which is half here and half on the other device, specks drift to it, and the screen near it blurs
 // and stretches towards it. Let go, the light draws a breath and bursts: a white dome with a thin fringe of colour opens to a
 // ring of glass that runs over the whole screen and bends what's under it, and the file comes out of it, blurred, and settles.
@@ -228,7 +228,7 @@ function begin(m) {
   s.tint = [c >> 16, (c >> 8) & 255, c & 255].map((v) => v / 255);
   pile.style.display = hazy.style.display = m.light ? 'none' : ''; // under a plugin's scene: the light alone
   const o = inside(m.x, m.y), back = m.leaving ? (m.do === 'go' ? -0.35 : 0) : 1.1; // it comes from over the edge
-  if (m.light && !light()) { s = null; return TwinDesk.close(); } // no graphics chip: nothing to light
+  if (m.light && !light()) { s = null; return MultiUse.close(); } // no graphics chip: nothing to light
   s.cx = o.x - m.dx * SIZE * back;
   s.cy = o.y - m.dy * SIZE * back;
   build(m.files, m.count);
@@ -316,10 +316,10 @@ function end() {
   still0 = false;
   pile.style.opacity = hazy.style.opacity = 0;
   if (gl) { gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); }
-  TwinDesk.close();
+  MultiUse.close();
 }
 
-TwinDesk.onMessage((m) => {
+MultiUse.onMessage((m) => {
   if (!m) return;
   if (m.do === 'hold') return begin(m);
   if (m.do === 'go') { if (!s || s.phase !== 'hold') return begin(m); Object.assign(s, { land: m.land, drag: m.drag, tx: m.x, ty: m.y }); phase('go'); }

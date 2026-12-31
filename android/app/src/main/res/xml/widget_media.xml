@@ -6,7 +6,7 @@
     android:resizeMode="horizontal|vertical"
     android:widgetCategory="home_screen"
     android:widgetFeatures="reconfigurable"
-    android:configure="com.twindesk.android.WidgetConfigActivity"
+    android:configure="com.multiuse.android.WidgetConfigActivity"
     android:description="@string/widget_media_desc"
     android:previewImage="@drawable/widget_preview_media"
     android:initialLayout="@layout/widget_root"

@@ -15,7 +15,7 @@
 //           shows the computer's own ink
 //   soft keyboard: what is typed goes as keys (the app's Keyboard button shows it)
 // The app talks to it through window.TD (send, ready, …) and window.tdRecv(message).
-// Written for WebView 72 and later (no ?., ??, Array.at): TwinDesk TV runs it on TVs whose WebView is old (android-tv/).
+// Written for WebView 72 and later (no ?., ??, Array.at): MultiUse TV runs it on TVs whose WebView is old (android-tv/).
 'use strict';
 
 (() => {

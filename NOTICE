@@ -1,0 +1,37 @@
+MultiUse
+========
+
+MultiUse is a modified fork of TwinDesk, https://github.com/InukaAsith/TwinDesk.
+
+TwinDesk is Copyright (C) 2026 inukaasith and is licensed under the GNU General Public
+License, version 3. The full licence text is in LICENSE, and the original copyright
+notices in the source files are kept as they are.
+
+What this fork changes, for the Android app (android/) and the Android TV app
+(android-tv/) only:
+
+- The application is renamed to MultiUse, with the application id com.multiuse.android
+  for the phone app and com.multiuse.tv for the TV app, and the Kotlin packages moved to
+  com.multiuse.android and com.multiuse.tv.
+- User-visible text, launcher icons and the about screen name MultiUse instead of
+  TwinDesk. The translation files were changed only where the product name appears.
+- The app's own network identities were renamed so a MultiUse build and a TwinDesk build
+  cannot talk to each other: the discovery and local addresses, the twindesk:// pairing
+  link scheme, the x-twindesk-* HTTP headers, the internal preferences file, the download
+  folder (Download/MultiUse) and the log file name.
+- The update check asks GitHub for releases of abdeiin98/MultiUse instead of
+  InukaAsith/TwinDesk, so this build never installs an upstream TwinDesk package.
+- The about screen links to this repository instead of the upstream author's personal
+  site. The licence screen, the GPL notice and the copyright line are unchanged.
+
+The Windows, macOS, Linux and iOS trees are not built from this fork and were not
+modified by this rebrand.
+
+Source for the modified version: https://github.com/abdeiin98/MultiUse
+
+This program is free software: you can redistribute it and/or modify it under the terms
+of the GNU General Public License as published by the Free Software Foundation, either
+version 3 of the License, or (at your option) any later version. It is distributed in the
+hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty
+of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public
+License for more details.

@@ -1,4 +1,4 @@
-// TwinDesk TV: pair (the TV shows the code), the computer's screen and sound, files both ways, and the
+// MultiUse TV: pair (the TV shows the code), the computer's screen and sound, files both ways, and the
 // computer's cursor and keyboard (an Accessibility service, as on phones). Plain Views, the system
 // WebView for the picture and sound, OkHttp for the session (as the phone app): no Compose, no
 // notifications, SMS, calls, Bluetooth, Deck or modules. Target: an APK under 3 MB.
@@ -13,7 +13,7 @@ val sharePhone = tasks.register<Sync>("sharePhone") {
     into(shared)
     // Proto.kt: the wire protocol; PeerServer.kt: the phone's host for another phone, which a phone's
     // trackpad connects to here (Phones.kt).
-    from(phone.resolve("java/com/twindesk/android")) { include("Proto.kt", "PeerServer.kt"); into("kotlin/com/twindesk/android") }
+    from(phone.resolve("java/com/multiuse/android")) { include("Proto.kt", "PeerServer.kt"); into("kotlin/com/multiuse/android") }
     from(phone.resolve("assets/web")) {
         include("viewer.html", "viewer.js", "viewer.css", "audio.html", "audio.js")
         into("assets/web")
@@ -35,10 +35,10 @@ val sharePhone = tasks.register<Sync>("sharePhone") {
 }
 
 android {
-    namespace = "com.twindesk.tv"
+    namespace = "com.multiuse.tv"
     compileSdk = 37
     defaultConfig {
-        applicationId = "com.twindesk.tv"
+        applicationId = "com.multiuse.tv"
         minSdk = 24 // Android TV 7.0 (older TVs: received files go straight into Downloads, Files.kt)
         targetSdk = 36
         versionCode = 30606

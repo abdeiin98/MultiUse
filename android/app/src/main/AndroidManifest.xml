@@ -21,7 +21,7 @@
          INTERNET that doesn't declare it. Declared, it became a runtime permission nobody asked for, and
          Android 17 dropped every packet from the network (beacons, Wi-Fi sessions; 3.3.0, #403 #405).
          Declare it and request it at runtime together with targetSdk 37 (shared/test/android-lnp.js). -->
-    <!-- General › Linked with Android (CompanionLink.kt): while a computer is linked, Android lets TwinDesk run, use data and start its service in the background; and tells it when that computer is near -->
+    <!-- General › Linked with Android (CompanionLink.kt): while a computer is linked, Android lets MultiUse run, use data and start its service in the background; and tells it when that computer is near -->
     <uses-permission android:name="android.permission.REQUEST_COMPANION_RUN_IN_BACKGROUND" />
     <uses-permission android:name="android.permission.REQUEST_COMPANION_USE_DATA_IN_BACKGROUND" />
     <uses-permission android:name="android.permission.REQUEST_COMPANION_START_FOREGROUND_SERVICES_FROM_BACKGROUND" />
@@ -47,7 +47,7 @@
     <uses-permission android:name="android.permission.NEARBY_WIFI_DEVICES" android:usesPermissionFlags="neverForLocation" tools:targetApi="33" />
     <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
     <!-- Calls, Messages and Photos on the computer (Hub.kt): each asked for only when it's switched
-         on, never in Setup. The SMS ones are in TwinDesk with notifications (src/full). -->
+         on, never in Setup. The SMS ones are in MultiUse with notifications (src/full). -->
     <uses-permission android:name="android.permission.READ_PHONE_STATE" />
     <uses-permission android:name="android.permission.READ_CALL_LOG" />
     <uses-permission android:name="android.permission.CALL_PHONE" />
@@ -75,10 +75,10 @@
     </queries>
 
     <application
-        android:label="TwinDesk"
+        android:label="MultiUse"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher"
-        android:theme="@style/Theme.TwinDesk"
+        android:theme="@style/Theme.MultiUse"
         android:allowBackup="false"
         android:supportsRtl="true">
 
@@ -168,7 +168,7 @@
             android:name=".ViewerActivity"
             android:exported="false"
             android:label="@string/label_screen"
-            android:theme="@style/Theme.TwinDesk"
+            android:theme="@style/Theme.MultiUse"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|density|keyboard|keyboardHidden|navigation"
             android:screenOrientation="sensorLandscape"
             android:windowSoftInputMode="adjustNothing"
@@ -179,7 +179,7 @@
             android:name=".AppWindowActivity"
             android:exported="false"
             android:label="@string/label_screen"
-            android:theme="@style/Theme.TwinDesk"
+            android:theme="@style/Theme.MultiUse"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|density|keyboard|keyboardHidden|navigation"
             android:windowSoftInputMode="adjustResize"
             android:resizeableActivity="true"
@@ -195,7 +195,7 @@
             android:taskAffinity=""
             android:theme="@android:style/Theme.Translucent.NoTitleBar">
             <intent-filter>
-                <action android:name="com.twindesk.android.OPEN_PC_APP" />
+                <action android:name="com.multiuse.android.OPEN_PC_APP" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
@@ -205,7 +205,7 @@
             android:name=".RemoteActivity"
             android:exported="false"
             android:label="@string/label_remote"
-            android:theme="@style/Theme.TwinDesk"
+            android:theme="@style/Theme.MultiUse"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation"
             android:windowSoftInputMode="adjustResize"
             android:launchMode="singleTask" />
@@ -222,8 +222,8 @@
         <activity
             android:name=".PluginActivity"
             android:exported="false"
-            android:label="TwinDesk"
-            android:theme="@style/Theme.TwinDesk"
+            android:label="MultiUse"
+            android:theme="@style/Theme.MultiUse"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|density|keyboard|keyboardHidden|navigation|uiMode"
             android:windowSoftInputMode="adjustResize"
             android:launchMode="singleTop" />
@@ -232,7 +232,7 @@
             android:name=".DeckActivity"
             android:exported="false"
             android:label="@string/label_deck"
-            android:theme="@style/Theme.TwinDesk"
+            android:theme="@style/Theme.MultiUse"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation"
             android:screenOrientation="sensorLandscape"
             android:windowSoftInputMode="adjustResize"
@@ -243,7 +243,7 @@
             android:exported="true"
             android:label="@string/label_send"
             android:icon="@mipmap/ic_launcher"
-            android:theme="@style/Theme.TwinDesk.Invisible"
+            android:theme="@style/Theme.MultiUse.Invisible"
             android:excludeFromRecents="true"
             android:noHistory="true">
             <intent-filter>
@@ -294,16 +294,16 @@
         <activity
             android:name=".RezumeActivity"
             android:exported="false"
-            android:theme="@style/Theme.TwinDesk.Invisible"
+            android:theme="@style/Theme.MultiUse.Invisible"
             android:excludeFromRecents="true"
             android:noHistory="true"
             android:taskAffinity="" />
 
-        <!-- Pairing by the computer's QR code: the camera app opens twindesk://pair links here -->
+        <!-- Pairing by the computer's QR code: the camera app opens multiuse://pair links here -->
         <activity
             android:name=".QrActivity"
             android:exported="true"
-            android:theme="@style/Theme.TwinDesk.Invisible"
+            android:theme="@style/Theme.MultiUse.Invisible"
             android:excludeFromRecents="true"
             android:noHistory="true"
             android:taskAffinity="">
@@ -311,7 +311,7 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="twindesk" android:host="pair" />
+                <data android:scheme="multiuse" android:host="pair" />
             </intent-filter>
         </activity>
 
@@ -319,7 +319,7 @@
         <activity
             android:name=".CaptureActivity"
             android:exported="false"
-            android:theme="@style/Theme.TwinDesk.Invisible"
+            android:theme="@style/Theme.MultiUse.Invisible"
             android:excludeFromRecents="true"
             android:taskAffinity="" />
 
@@ -327,7 +327,7 @@
         <activity
             android:name=".PickActivity"
             android:exported="false"
-            android:theme="@style/Theme.TwinDesk.Invisible"
+            android:theme="@style/Theme.MultiUse.Invisible"
             android:excludeFromRecents="true"
             android:taskAffinity="" />
 
@@ -335,14 +335,14 @@
         <activity
             android:name=".VoiceNoteActivity"
             android:exported="false"
-            android:theme="@style/Theme.TwinDesk.Invisible"
+            android:theme="@style/Theme.MultiUse.Invisible"
             android:excludeFromRecents="true"
             android:taskAffinity="" />
 
         <activity
             android:name=".ClipActivity"
             android:exported="false"
-            android:theme="@style/Theme.TwinDesk.Invisible"
+            android:theme="@style/Theme.MultiUse.Invisible"
             android:excludeFromRecents="true"
             android:noHistory="true"
             android:taskAffinity="" />
@@ -360,19 +360,19 @@
         <activity
             android:name=".PeerGrantActivity"
             android:exported="false"
-            android:theme="@style/Theme.TwinDesk.Invisible"
+            android:theme="@style/Theme.MultiUse.Invisible"
             android:excludeFromRecents="true"
             android:taskAffinity="" />
         <activity
             android:name=".PeerViewActivity"
             android:exported="false"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
-            android:theme="@style/Theme.TwinDesk" />
+            android:theme="@style/Theme.MultiUse" />
         <activity
             android:name=".PeerActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize"
-            android:theme="@style/Theme.TwinDesk" />
+            android:theme="@style/Theme.MultiUse" />
 
         <!-- Internet over USB (Tether.kt): the computer's internet through the cable, a VPN to its relay -->
         <service
@@ -386,7 +386,7 @@
         <activity
             android:name=".TetherActivity"
             android:exported="false"
-            android:theme="@style/Theme.TwinDesk.Invisible"
+            android:theme="@style/Theme.MultiUse.Invisible"
             android:excludeFromRecents="true"
             android:taskAffinity="" />
 
@@ -419,7 +419,7 @@
         <activity
             android:name=".SoundActivity"
             android:exported="false"
-            android:theme="@style/Theme.TwinDesk.Invisible"
+            android:theme="@style/Theme.MultiUse.Invisible"
             android:excludeFromRecents="true"
             android:taskAffinity="" />
 
@@ -470,12 +470,12 @@
         </service>
 
         <!-- Home screen shortcut: wireless debugging on, then gone (no window). Not exported: the
-             shortcut and the notification start it as TwinDesk itself, and no other app may (it
+             shortcut and the notification start it as MultiUse itself, and no other app may (it
              switches wireless debugging on). -->
         <activity
             android:name=".AdbActivity"
             android:exported="false"
-            android:theme="@style/Theme.TwinDesk.Invisible"
+            android:theme="@style/Theme.MultiUse.Invisible"
             android:excludeFromRecents="true"
             android:noHistory="true"
             android:taskAffinity="" />
@@ -484,7 +484,7 @@
         <activity
             android:name=".WakeActivity"
             android:exported="false"
-            android:theme="@style/Theme.TwinDesk.Invisible"
+            android:theme="@style/Theme.MultiUse.Invisible"
             android:excludeFromRecents="true"
             android:showWhenLocked="true"
             android:turnScreenOn="true"
@@ -494,7 +494,7 @@
         <activity
             android:name=".PermActivity"
             android:exported="false"
-            android:theme="@style/Theme.TwinDesk.Invisible"
+            android:theme="@style/Theme.MultiUse.Invisible"
             android:excludeFromRecents="true"
             android:taskAffinity="" />
 
@@ -547,25 +547,25 @@
         <activity
             android:name=".WidgetActivity"
             android:exported="false"
-            android:theme="@style/Theme.TwinDesk.Invisible"
+            android:theme="@style/Theme.MultiUse.Invisible"
             android:excludeFromRecents="true"
             android:noHistory="true"
             android:taskAffinity="" />
         <activity
             android:name=".WidgetUnlockActivity"
             android:exported="false"
-            android:theme="@style/Theme.TwinDesk.Invisible"
+            android:theme="@style/Theme.MultiUse.Invisible"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|density|keyboard|keyboardHidden|navigation|uiMode"
             android:excludeFromRecents="true"
             android:launchMode="singleTask"
-            android:taskAffinity="com.twindesk.android.unlock" />
+            android:taskAffinity="com.multiuse.android.unlock" />
         <!-- A widget's settings. Home screens open it as a widget is placed: it takes only the id of one of ours. -->
         <activity
             android:name=".WidgetConfigActivity"
             android:exported="true"
             android:excludeFromRecents="true"
             android:taskAffinity=""
-            android:theme="@style/Theme.TwinDesk"
+            android:theme="@style/Theme.MultiUse"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />

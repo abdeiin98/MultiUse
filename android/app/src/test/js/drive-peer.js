@@ -36,7 +36,7 @@ const files = (dir) => {
   const o = {};
   const walk = (d, rel) => {
     for (const n of fs.readdirSync(d)) {
-      if (n === '.twindesk') continue;
+      if (n === '.multiuse') continue;
       const a = path.join(d, n), r = rel ? `${rel}/${n}` : n;
       if (fs.statSync(a).isDirectory()) walk(a, r);
       else o[r] = fs.statSync(a).size > 200 ? crypto.createHash('sha256').update(fs.readFileSync(a)).digest('hex') : fs.readFileSync(a, 'utf8');
